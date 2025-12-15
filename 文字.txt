@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Updated Title to purely Chinese -->
+    <title>紙上藝術展：筆墨的殘響</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght=300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Define Custom Colors to match the traditional Chinese painting aesthetic */
+        :root {
+            --color-paper-light: #f5f0e6; /* 仿古宣紙淺色 */
+            --color-paper-dark: #e8dfc7;  /* 仿古宣紙深色 */
+            --color-ink: #4e4438;         /* 墨棕色 */
+            --color-olive: #849a71;       /* 柔和橄欖綠 */
+            --color-sepia: #a55f52;       /* 復古硃砂紅 */
+        }
+
+        /* Custom Font Application */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--color-paper-light); 
+            color: var(--color-ink); 
+        }
+        h1, h2, h3, h4, .serif-font {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* Paper Texture */
+        .paper-texture {
+            background-color: var(--color-paper-light);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23849a71' fill-opacity='0.15' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Re-style key elements with the new palette */
+        .seal-red {
+            background-color: var(--color-sepia); 
+            color: white;
+        }
+
+        .accent-olive {
+            color: var(--color-olive);
+        }
+
+        .border-sepia {
+            border-color: var(--color-sepia);
+        }
+
+        .nav-item.active {
+            border-bottom: 3px solid var(--color-sepia);
+            color: var(--color-sepia);
+            font-weight: 700;
+        }
+        
+        .artist-portrait {
+            object-fit: cover;
+            object-position: top center;
+            border: 1px solid var(--color-ink);
+            box-shadow: 4px 4px 0px rgba(78, 68, 56, 0.2); 
+            transition: transform 0.3s ease;
+        }
+        .artist-portrait:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Image styling for exhibits */
+        .exhibit-image {
+            max-height: 300px;
+            width: 100%;
+            object-fit: contain;
+            border: 1px solid var(--color-paper-dark);
+        }
+    </style>
+</head>
+<body class="paper-texture min-h-screen flex flex-col selection:bg-yellow-100 selection:text-ink">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-[var(--color-paper-light)]/95 backdrop-blur-sm border-b border-[var(--color-paper-dark)] shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <!-- CHANGE 1: Red box text changed from '筆墨' to '紙上' -->
+                    <div class="h-8 w-8 seal-red flex items-center justify-center rounded-sm mr-3 font-serif font-bold text-xs shadow-md">紙上</div>
+                    <!-- CHANGE 2: Navigation Title changed from '紙上藝術展：筆墨的殘響' to '紙上藝術展' -->
+                    <span class="font-serif text-xl font-bold text-[var(--color-ink)] tracking-widest">紙上藝術展</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="scrollToSection('intro')" class="text-[var(--color-ink)]/70 hover:text-[var(--color-ink)] px-3 py-2 text-sm font-medium transition-colors">策展論述</button>
+                    <button onclick="scrollToSection('gallery')" class="text-[var(--color-ink)]/70 hover:text-[var(--color-ink)] px-3 py-2 text-sm font-medium transition-colors">文物展廳</button>
+                    <button onclick="scrollToSection('artists')" class="text-[var(--color-ink)]/70 hover:text-[var(--color-ink)] px-3 py-2 text-sm font-medium transition-colors">大師檔案</button>
+                    <button onclick="scrollToSection('conclusion')" class="text-[var(--color-ink)]/70 hover:text-[var(--color-ink)] px-3 py-2 text-sm font-medium transition-colors">結語</button>
+                </div>
+                <button class="md:hidden text-[var(--color-ink)]/70" onclick="showMessage('請使用大螢幕獲得最佳體驗，或直接向下捲動。')">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Custom Message Box for Mobile/Alerts (Replaces alert()) -->
+    <div id="messageBox" class="fixed inset-0 z-[100] bg-black bg-opacity-50 hidden items-center justify-center p-4" onclick="hideMessage()">
+        <div class="bg-white p-6 rounded-lg shadow-2xl max-w-sm w-full border-t-4 border-sepia" onclick="event.stopPropagation()">
+            <h3 class="text-xl font-bold mb-3 serif-font text-[var(--color-sepia)]">提示</h3>
+            <p id="messageContent" class="text-base text-[var(--color-ink)]/90 mb-4"></p>
+            <button onclick="hideMessage()" class="bg-[var(--color-ink)] text-white px-4 py-2 rounded-sm hover:bg-[var(--color-olive)] transition-colors">確定</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative pt-20 pb-24 text-center overflow-hidden bg-[var(--color-paper-dark)] shadow-inner">
+        <div class="relative z-10 max-w-4xl mx-auto px-4">
+            <div class="inline-block mb-4 px-3 py-1 border border-ink/50 rounded-full text-[var(--color-ink)]/70 text-xs tracking-[0.2em] uppercase">線上展覽</div>
+            <h1 class="text-5xl md:text-7xl font-bold text-[var(--color-ink)] mb-6 font-serif tracking-wide leading-tight">
+                筆墨的<span class="text-[var(--color-sepia)]">殘響</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-[var(--color-ink)]/80 font-light mb-10 tracking-widest serif-font">
+                具名文物的失落與追尋
+            </p>
+            <div class="w-24 h-1 bg-[var(--color-olive)] mx-auto mb-10 opacity-80"></div>
+            <p class="max-w-2xl mx-auto text-[var(--color-ink)] leading-relaxed text-lg">
+                「失去」不是終點，而是另一種存在的開始。<br>
+                在物質的灰燼中，尋找精神的餘溫。
+            </p>
+            
+            <div class="mt-12">
+                <button onclick="scrollToSection('gallery')" class="bg-[var(--color-ink)] text-white px-8 py-3 rounded-sm shadow-xl hover:bg-[var(--color-olive)] transition-all duration-300 tracking-wider font-bold">
+                    進入展廳
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: Curatorial Statement -->
+    <section id="intro" class="py-20 bg-[var(--color-paper-light)]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                <!-- Text Content -->
+                <div class="md:col-span-5">
+                    <h2 class="text-3xl font-bold text-[var(--color-ink)] mb-6 border-l-4 border-sepia pl-4 serif-font">
+                        為何凝視「失去」？
+                    </h2>
+                    <p class="text-[var(--color-ink)]/90 mb-4 leading-loose text-justify">
+                        本策展的核心，是探討藝術史中一個深刻且矛盾的命題：「<strong class="text-[var(--color-sepia)]">失去的藝術品，如何比現存的藝術品更具生命力？</strong>」
+                    </p>
+                    <p class="text-[var(--color-ink)]/70 mb-6 leading-loose text-justify">
+                        我們常以「傳世之作」來衡量文物價值，卻忽略了那些因時間、戰亂、政治或意外而殘損、流離、甚至永久消失的「失落」部分。本次展覽聚焦於四組具名作者的經典作品，透過四種「失去」的維度，直面藝術的脆弱與命運的多舛。
+                    </p>
+                </div>
+                
+                <!-- Interactive Loss Types -->
+                <div class="md:col-span-7">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Card 1 -->
+                        <div class="bg-white p-6 rounded-sm shadow-md hover:shadow-lg transition-shadow cursor-default border-t-4 border-olive/50 hover:border-[var(--color-sepia)] group">
+                            <div class="text-[var(--color-olive)] text-4xl mb-3 group-hover:text-[var(--color-sepia)] transition-colors"><i class="fas fa-ghost"></i></div>
+                            <h3 class="text-xl font-bold mb-2 serif-font text-[var(--color-ink)]">真跡的永恆缺席</h3>
+                            <p class="text-sm text-[var(--color-ink)]/70">物質本體永久消失，僅存精神符號。如：王羲之《蘭亭集序》。</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="bg-white p-6 rounded-sm shadow-md hover:shadow-lg transition-shadow cursor-default border-t-4 border-olive/50 hover:border-[var(--color-sepia)] group">
+                            <div class="text-[var(--color-olive)] text-4xl mb-3 group-hover:text-[var(--color-sepia)] transition-colors"><i class="fas fa-fire"></i>
